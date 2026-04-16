@@ -1,0 +1,539 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2299.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; -webkit-text-stroke: #000000; min-height: 14.0px}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px 'PingFang TC'; -webkit-text-stroke: #000000}
+    span.s1 {font-kerning: none}
+    span.s2 {font: 12.0px 'PingFang TC'; font-kerning: none}
+    span.s3 {font: 12.0px Helvetica; font-kerning: none}
+    span.s4 {font: 12.0px 'Lucida Grande'; font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="zh-TW"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta charset="UTF-8"/&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta name="viewport" content="width=device-width,initial-scale=1"/&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta name="theme-color" content="#ffffff"/&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta name="apple-mobile-web-app-capable" content="yes"/&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta name="apple-mobile-web-app-status-bar-style" content="default"/&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta name="apple-mobile-web-app-title" content="</span><span class="s2">費用報銷</span><span class="s1">"/&gt;</span></p>
+<p class="p1"><span class="s1">&lt;title&gt;</span><span class="s2">公司費用報銷</span><span class="s1">&lt;/title&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;!-- </span><span class="s2">★</span><span class="s1"> </span><span class="s2">在下面填入你的</span><span class="s1"> Google OAuth Client ID </span><span class="s2">★</span><span class="s1"> --&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta name="google-client-id" content="699202791053-ltca7osjkv469ff7d8gl6ff5vmfc34vs.apps.googleusercontent.com"/&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;script src="https://accounts.google.com/gsi/client" async defer&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;style&gt;</span></p>
+<p class="p1"><span class="s1">*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}</span></p>
+<p class="p1"><span class="s1">body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f5f5f7;color:#1c1c1e;min-height:100vh}</span></p>
+<p class="p1"><span class="s1">h1{font-size:18px;font-weight:600}</span></p>
+<p class="p1"><span class="s1">h2{font-size:15px;font-weight:600}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">/* nav */</span></p>
+<p class="p1"><span class="s1">.nav{background:#fff;border-bottom:0.5px solid #e0e0e0;padding:0;display:flex;position:sticky;top:0;z-index:100}</span></p>
+<p class="p1"><span class="s1">.nav button{flex:1;padding:14px 0 12px;font-size:13px;border:none;background:none;color:#888;cursor:pointer;border-bottom:2px solid transparent;transition:.15s}</span></p>
+<p class="p1"><span class="s1">.nav button.active{color:#007aff;border-bottom-color:#007aff;font-weight:500}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">/* header */</span></p>
+<p class="p1"><span class="s1">.header{background:#fff;padding:16px;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid #e0e0e0;position:sticky;top:49px;z-index:99}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">/* cards */</span></p>
+<p class="p1"><span class="s1">.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px}</span></p>
+<p class="p1"><span class="s1">.section{padding:16px}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">/* form */</span></p>
+<p class="p1"><span class="s1">label{font-size:12px;color:#888;display:block;margin-bottom:4px;margin-top:12px}</span></p>
+<p class="p1"><span class="s1">label:first-of-type{margin-top:0}</span></p>
+<p class="p1"><span class="s1">input,select,textarea{width:100%;padding:10px 12px;border:1px solid #e0e0e0;border-radius:8px;font-size:15px;color:#1c1c1e;background:#fff;appearance:none;-webkit-appearance:none}</span></p>
+<p class="p1"><span class="s1">input:focus,select:focus{outline:none;border-color:#007aff}</span></p>
+<p class="p1"><span class="s1">.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">/* button */</span></p>
+<p class="p1"><span class="s1">.btn{display:block;width:100%;padding:14px;border-radius:10px;border:none;font-size:16px;font-weight:600;cursor:pointer;text-align:center;transition:.15s}</span></p>
+<p class="p1"><span class="s1">.btn:active{opacity:.8;transform:scale(.98)}</span></p>
+<p class="p1"><span class="s1">.btn-primary{background:#007aff;color:#fff}</span></p>
+<p class="p1"><span class="s1">.btn-secondary{background:#f0f0f5;color:#1c1c1e}</span></p>
+<p class="p1"><span class="s1">.btn-sm{width:auto;padding:6px 12px;font-size:12px;border-radius:6px;display:inline-block;border:none;cursor:pointer;font-weight:500}</span></p>
+<p class="p1"><span class="s1">.btn-edit{background:#f0f0f5;color:#1c1c1e}</span></p>
+<p class="p1"><span class="s1">.btn-del{background:#fff0f0;color:#e00}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">/* summary cards */</span></p>
+<p class="p1"><span class="s1">.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}</span></p>
+<p class="p1"><span class="s1">.sum-card{background:#f0f5ff;border-radius:10px;padding:12px}</span></p>
+<p class="p1"><span class="s1">.sum-card .lbl{font-size:11px;color:#666;margin-bottom:2px}</span></p>
+<p class="p1"><span class="s1">.sum-card .val{font-size:18px;font-weight:600;color:#1c1c1e}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">/* entry row */</span></p>
+<p class="p1"><span class="s1">.entry{background:#fff;border-radius:10px;padding:12px;margin-bottom:8px}</span></p>
+<p class="p1"><span class="s1">.entry-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px}</span></p>
+<p class="p1"><span class="s1">.entry-title{font-size:14px;font-weight:500}</span></p>
+<p class="p1"><span class="s1">.entry-twd{font-size:15px;font-weight:600;color:#007aff}</span></p>
+<p class="p1"><span class="s1">.entry-sub{font-size:12px;color:#888;margin-bottom:6px}</span></p>
+<p class="p1"><span class="s1">.entry-actions{display:flex;gap:6px}</span></p>
+<p class="p1"><span class="s1">.entry-voucher{font-size:11px;color:#888;margin-top:4px}</span></p>
+<p class="p1"><span class="s1">.entry-voucher input{padding:4px 8px;font-size:12px;margin-top:2px}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">/* tag */</span></p>
+<p class="p1"><span class="s1">.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500;background:#e8f0fe;color:#1a56db}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">/* msg */</span></p>
+<p class="p1"><span class="s1">.msg{padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:12px}</span></p>
+<p class="p1"><span class="s1">.msg-ok{background:#d1fae5;color:#065f46}</span></p>
+<p class="p1"><span class="s1">.msg-err{background:#fee2e2;color:#991b1b}</span></p>
+<p class="p1"><span class="s1">.msg-info{background:#e0f2fe;color:#0369a1}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">/* google btn */</span></p>
+<p class="p1"><span class="s1">.g-signin{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #e0e0e0;border-radius:8px;background:#fff;cursor:pointer;font-size:14px;font-weight:500;width:100%;justify-content:center}</span></p>
+<p class="p1"><span class="s1">.g-signin svg{width:18px;height:18px;flex-shrink:0}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">/* filter */</span></p>
+<p class="p1"><span class="s1">.filter-row{display:flex;gap:8px;margin-bottom:12px;align-items:center;flex-wrap:wrap}</span></p>
+<p class="p1"><span class="s1">.filter-row input{flex:1;min-width:120px;padding:8px 10px;font-size:13px}</span></p>
+<p class="p1"><span class="s1">.filter-row select{flex:1;min-width:100px;padding:8px 10px;font-size:13px}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">/* loading */</span></p>
+<p class="p1"><span class="s1">.spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;margin-right:6px;vertical-align:middle}</span></p>
+<p class="p1"><span class="s1">@keyframes spin{to{transform:rotate(360deg)}}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">/* modal */</span></p>
+<p class="p1"><span class="s1">.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:flex;align-items:flex-end}</span></p>
+<p class="p1"><span class="s1">.modal{background:#fff;border-radius:16px 16px 0 0;padding:20px;width:100%;max-height:90vh;overflow-y:auto}</span></p>
+<p class="p1"><span class="s1">.modal-title{font-size:16px;font-weight:600;margin-bottom:16px}</span></p>
+<p class="p1"><span class="s1">.hidden{display:none!important}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">/* empty */</span></p>
+<p class="p1"><span class="s1">.empty{text-align:center;padding:40px 20px;color:#888;font-size:14px}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">@media(min-width:600px){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>body{max-width:480px;margin:0 auto;box-shadow:0 0 40px rgba(0,0,0,.08)}</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;nav class="nav"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;button class="active" onclick="switchTab('input')"&gt;</span><span class="s2">填寫費用</span><span class="s1">&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;button onclick="switchTab('report')"&gt;</span><span class="s2">報表</span><span class="s1">&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;button onclick="switchTab('upload')"&gt;</span><span class="s2">上傳試算表</span><span class="s1">&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/nav&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;!-- INPUT TAB --&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div id="tab-input"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="header"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;h1&gt;</span><span class="s2">新增費用</span><span class="s1">&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="section"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="msg-input"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;label&gt;1. </span><span class="s2">發票日期</span><span class="s1"> *&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;input type="date" id="f-date"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;label&gt;2. </span><span class="s2">內容（詳細填寫）</span><span class="s1">*&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;input type="text" id="f-content" placeholder="</span><span class="s2">例：台北→東京機票</span><span class="s1">"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;label&gt;3. </span><span class="s2">原始金額及幣別</span><span class="s1"> *&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="row2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;input type="number" id="f-amount" placeholder="0.00" min="0" step="0.01"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;select id="f-currency"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;option&gt;USD&lt;/option&gt;&lt;option&gt;EUR&lt;/option&gt;&lt;option&gt;GBP&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;option&gt;JPY&lt;/option&gt;&lt;option&gt;CNY&lt;/option&gt;&lt;option&gt;HKD&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;option&gt;SGD&lt;/option&gt;&lt;option&gt;KRW&lt;/option&gt;&lt;option&gt;AUD&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;option&gt;CAD&lt;/option&gt;&lt;option selected&gt;TWD&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;label&gt;</span><span class="s2">會計科目</span><span class="s1">&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;select id="f-category"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;option&gt;</span><span class="s2">差旅費</span><span class="s1">&lt;/option&gt;&lt;option&gt;</span><span class="s2">餐費</span><span class="s1">&lt;/option&gt;&lt;option&gt;</span><span class="s2">交通費</span><span class="s1">&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;option&gt;</span><span class="s2">住宿費</span><span class="s1">&lt;/option&gt;&lt;option&gt;</span><span class="s2">軟體</span><span class="s1">/</span><span class="s2">訂閱</span><span class="s1">&lt;/option&gt;&lt;option&gt;</span><span class="s2">娛樂費</span><span class="s1">&lt;/option&gt;&lt;option&gt;</span><span class="s2">其他</span><span class="s1">&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;label&gt;</span><span class="s2">項目</span><span class="s1">/</span><span class="s2">客戶</span><span class="s1">&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;input type="text" id="f-project" placeholder="</span><span class="s2">選填</span><span class="s1">"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;label&gt;4. </span><span class="s2">憑證連結（選填）</span><span class="s1">&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;input type="url" id="f-link" placeholder="https://..."/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button class="btn btn-primary" id="btn-add" onclick="addEntry()"&gt;</span><span class="s2">新增並查詢匯率</span><span class="s1">&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;!-- REPORT TAB --&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div id="tab-report" class="hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="header"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;h1&gt;</span><span class="s2">費用報表</span><span class="s1">&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button class="btn-sm btn-edit" onclick="showFilterModal()"&gt;</span><span class="s2">篩選</span><span class="s1">&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="section"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="sum-grid" class="sum-grid"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="msg-report"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="entries-list"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;!-- UPLOAD TAB --&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div id="tab-upload" class="hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="header"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;h1&gt;</span><span class="s2">上傳到</span><span class="s1"> Google Sheets&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="section"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="msg-upload"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h2 style="margin-bottom:12px"&gt;Google </span><span class="s2">帳號</span><span class="s1">&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div id="g-status"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button class="g-signin" id="btn-signin" onclick="googleSignIn()"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;svg viewBox="0 0 24 24"&gt;&lt;path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/&gt;&lt;path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/&gt;&lt;path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/&gt;&lt;path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/&gt;&lt;/svg&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s2">使用</span><span class="s1"> Google </span><span class="s2">帳號登入</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="card" id="sheet-section"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h2 style="margin-bottom:12px"&gt;</span><span class="s2">試算表設定</span><span class="s1">&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;label&gt;Google Sheet ID&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;input type="text" id="sheet-id" placeholder="</span><span class="s2">從試算表網址中複製</span><span class="s1">"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;p style="font-size:11px;color:#888;margin-top:4px"&gt;</span><span class="s2">網址格式：</span><span class="s1">docs.google.com/spreadsheets/d/&lt;b&gt;</span><span class="s2">這段是</span><span class="s1">ID&lt;/b&gt;/edit&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;label&gt;</span><span class="s2">工作表名稱</span><span class="s1">&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;input type="text" id="sheet-name" value="</span><span class="s2">費用報銷</span><span class="s1">"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;label style="margin-top:16px"&gt;</span><span class="s2">日期範圍</span><span class="s1">&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="row2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;input type="date" id="upload-from"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;input type="date" id="upload-to"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button class="btn btn-primary" id="btn-upload" onclick="uploadToSheet()"&gt;</span><span class="s2">上傳到</span><span class="s1"> Google Sheets&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;!-- FILTER MODAL --&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="overlay hidden" id="filter-overlay" onclick="hideFilterModal(event)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="modal"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="modal-title"&gt;</span><span class="s2">篩選條件</span><span class="s1">&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;label&gt;</span><span class="s2">日期從</span><span class="s1">&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;input type="date" id="filter-from"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;label&gt;</span><span class="s2">日期到</span><span class="s1">&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;input type="date" id="filter-to"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;label&gt;</span><span class="s2">幣別</span><span class="s1">&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;select id="filter-currency"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;option value=""&gt;</span><span class="s2">全部</span><span class="s1">&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;option&gt;USD&lt;/option&gt;&lt;option&gt;EUR&lt;/option&gt;&lt;option&gt;GBP&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;option&gt;JPY&lt;/option&gt;&lt;option&gt;CNY&lt;/option&gt;&lt;option&gt;HKD&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;option&gt;SGD&lt;/option&gt;&lt;option&gt;KRW&lt;/option&gt;&lt;option&gt;AUD&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;option&gt;CAD&lt;/option&gt;&lt;option&gt;TWD&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;label&gt;</span><span class="s2">會計科目</span><span class="s1">&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;select id="filter-cat"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;option value=""&gt;</span><span class="s2">全部</span><span class="s1">&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;option&gt;</span><span class="s2">差旅費</span><span class="s1">&lt;/option&gt;&lt;option&gt;</span><span class="s2">餐費</span><span class="s1">&lt;/option&gt;&lt;option&gt;</span><span class="s2">交通費</span><span class="s1">&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;option&gt;</span><span class="s2">住宿費</span><span class="s1">&lt;/option&gt;&lt;option&gt;</span><span class="s2">軟體</span><span class="s1">/</span><span class="s2">訂閱</span><span class="s1">&lt;/option&gt;&lt;option&gt;</span><span class="s2">娛樂費</span><span class="s1">&lt;/option&gt;&lt;option&gt;</span><span class="s2">其他</span><span class="s1">&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button class="btn btn-primary" style="margin-top:16px" onclick="applyFilter()"&gt;</span><span class="s2">套用篩選</span><span class="s1">&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button class="btn btn-secondary" style="margin-top:8px" onclick="clearFilter()"&gt;</span><span class="s2">清除篩選</span><span class="s1">&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;!-- EDIT MODAL --&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="overlay hidden" id="edit-overlay" onclick="hideEditModal(event)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="modal"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="modal-title"&gt;</span><span class="s2">編輯費用</span><span class="s1">&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;label&gt;</span><span class="s2">發票日期</span><span class="s1">&lt;/label&gt;&lt;input type="date" id="e-date"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;label&gt;</span><span class="s2">內容</span><span class="s1">&lt;/label&gt;&lt;input type="text" id="e-content"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="row2" style="margin-top:12px"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div&gt;&lt;label&gt;</span><span class="s2">金額</span><span class="s1">&lt;/label&gt;&lt;input type="number" id="e-amount" step="0.01"/&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div&gt;&lt;label&gt;</span><span class="s2">幣別</span><span class="s1">&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;select id="e-currency"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;option&gt;USD&lt;/option&gt;&lt;option&gt;EUR&lt;/option&gt;&lt;option&gt;GBP&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;option&gt;JPY&lt;/option&gt;&lt;option&gt;CNY&lt;/option&gt;&lt;option&gt;HKD&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;option&gt;SGD&lt;/option&gt;&lt;option&gt;KRW&lt;/option&gt;&lt;option&gt;AUD&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;option&gt;CAD&lt;/option&gt;&lt;option&gt;TWD&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;label&gt;</span><span class="s2">會計科目</span><span class="s1">&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;select id="e-category"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;option&gt;</span><span class="s2">差旅費</span><span class="s1">&lt;/option&gt;&lt;option&gt;</span><span class="s2">餐費</span><span class="s1">&lt;/option&gt;&lt;option&gt;</span><span class="s2">交通費</span><span class="s1">&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;option&gt;</span><span class="s2">住宿費</span><span class="s1">&lt;/option&gt;&lt;option&gt;</span><span class="s2">軟體</span><span class="s1">/</span><span class="s2">訂閱</span><span class="s1">&lt;/option&gt;&lt;option&gt;</span><span class="s2">娛樂費</span><span class="s1">&lt;/option&gt;&lt;option&gt;</span><span class="s2">其他</span><span class="s1">&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;label&gt;</span><span class="s2">項目</span><span class="s1">/</span><span class="s2">客戶</span><span class="s1">&lt;/label&gt;&lt;input type="text" id="e-project"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;label&gt;</span><span class="s2">憑證連結</span><span class="s1">&lt;/label&gt;&lt;input type="url" id="e-link"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button class="btn btn-primary" style="margin-top:16px" onclick="saveEdit()"&gt;</span><span class="s2">更新並重新查詢匯率</span><span class="s1">&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button class="btn btn-secondary" style="margin-top:8px" onclick="hideEditModal()"&gt;</span><span class="s2">取消</span><span class="s1">&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;script&gt;</span></p>
+<p class="p1"><span class="s1">// ── State ──────────────────────────────────────────────</span></p>
+<p class="p1"><span class="s1">const STORAGE_KEY = 'expense_entries_v1';</span></p>
+<p class="p1"><span class="s1">let entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');</span></p>
+<p class="p1"><span class="s1">let filter = {};</span></p>
+<p class="p1"><span class="s1">let editId = null;</span></p>
+<p class="p1"><span class="s1">let gToken = null;</span></p>
+<p class="p1"><span class="s1">let currentTab = 'input';</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">const save = () =&gt; localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));</span></p>
+<p class="p1"><span class="s1">const fmt = (n, d=0) =&gt; isNaN(n)||n==null ? '–' : Number(n).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});</span></p>
+<p class="p1"><span class="s1">const showMsg = (id, txt, type='ok') =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const el = document.getElementById(id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>el.innerHTML = `&lt;div class="msg msg-${type}"&gt;${txt}&lt;/div&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if(type==='ok') setTimeout(()=&gt;el.innerHTML='', 4000);</span></p>
+<p class="p1"><span class="s1">};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── Tabs ───────────────────────────────────────────────</span></p>
+<p class="p1"><span class="s1">function switchTab(t) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>currentTab = t;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>['input','report','upload'].forEach(x =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('tab-'+x).classList.toggle('hidden', x!==t);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.querySelectorAll('.nav button')[['input','report','upload'].indexOf(x)].classList.toggle('active', x===t);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if(t==='report') renderReport();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if(t==='upload') renderGStatus();</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── Default date ───────────────────────────────────────</span></p>
+<p class="p1"><span class="s1">document.getElementById('f-date').value = new Date().toISOString().slice(0,10);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── Rate fetch via Anthropic API ───────────────────────</span></p>
+<p class="p1"><span class="s1">async function fetchRate(from, date) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if(from==='TWD') return {rate:1, source:'same'};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const CLIENT_ID = document.querySelector('meta[name="google-client-id"]').content;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const res = await fetch('https://api.anthropic.com/v1/messages', {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>method:'POST',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>headers:{'Content-Type':'application/json'},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>body: JSON.stringify({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>model:'claude-sonnet-4-20250514',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>max_tokens:200,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>tools:[{type:'web_search_20250305',name:'web_search'}],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>messages:[{role:'user',content:`Search oanda.com for the ${from} to TWD exchange rate on ${date}. Return ONLY JSON: {"rate": NUMBER}. No extra text.`}]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>})</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const data = await res.json();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const text = data.content.map(c=&gt;c.text||'').join('');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const m = text.match(/"rate"\s*:\s*([\d.]+)/);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(m){ const r=parseFloat(m[1]); if(!isNaN(r)&amp;&amp;r&gt;0) return{rate:r,source:'oanda'}; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>} catch(e){}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>return {rate:null,source:'error'};</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── Add entry ──────────────────────────────────────────</span></p>
+<p class="p1"><span class="s1">async function addEntry() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const date=document.getElementById('f-date').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const content=document.getElementById('f-content').value.trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const amount=parseFloat(document.getElementById('f-amount').value);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const currency=document.getElementById('f-currency').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const category=document.getElementById('f-category').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const project=document.getElementById('f-project').value.trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const link=document.getElementById('f-link').value.trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if(!date||!content||isNaN(amount)||amount&lt;=0){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>showMsg('msg-input','</span><span class="s2">請填寫發票日期、內容及金額</span><span class="s1">','err'); return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const btn=document.getElementById('btn-add');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>btn.innerHTML='&lt;span class="spin"&gt;&lt;/span&gt;</span><span class="s2">查詢匯率中</span><span class="s1">...'; btn.disabled=true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const {rate,source}=await fetchRate(currency,date);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const twdAmount=rate?amount*rate:null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const entry={</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>id:Date.now(), voucher:'', date, content, amount, currency,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>category, project, link, twdAmount, rate, rateSource:source</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>entries.push(entry); save();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>btn.innerHTML='</span><span class="s2">新增並查詢匯率</span><span class="s1">'; btn.disabled=false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('f-content').value='';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('f-amount').value='';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('f-link').value='';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('f-project').value='';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>showMsg('msg-input', rate</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>? `</span><span class="s2">已新增！匯率：</span><span class="s1">1 ${currency} = ${rate.toFixed(4)} TWD</span><span class="s2">，金額：</span><span class="s1">NT$${fmt(twdAmount,0)}`</span></p>
+<p class="p3"><span class="s3"><span class="Apple-converted-space">    </span>: '</span><span class="s1">已新增（匯率查詢失敗，請在報表頁手動補充）</span><span class="s3">');</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── Report ─────────────────────────────────────────────</span></p>
+<p class="p1"><span class="s1">function getFiltered() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>return entries.filter(e =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(filter.from &amp;&amp; e.date &lt; filter.from) return false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(filter.to &amp;&amp; e.date &gt; filter.to) return false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(filter.currency &amp;&amp; e.currency !== filter.currency) return false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(filter.cat &amp;&amp; e.category !== filter.cat) return false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>return true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function renderReport() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const list = getFiltered().slice().sort((a,b)=&gt;b.date.localeCompare(a.date));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const total = list.reduce((s,e)=&gt;s+(e.twdAmount||0),0);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const grid = document.getElementById('sum-grid');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>grid.innerHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="sum-card"&gt;&lt;div class="lbl"&gt;</span><span class="s2">筆數</span><span class="s1">&lt;/div&gt;&lt;div class="val"&gt;${list.length} </span><span class="s2">筆</span><span class="s1">&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="sum-card"&gt;&lt;div class="lbl"&gt;TWD </span><span class="s2">合計</span><span class="s1">&lt;/div&gt;&lt;div class="val"&gt;NT$${fmt(total,0)}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const el = document.getElementById('entries-list');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if(!list.length){ el.innerHTML='&lt;div class="empty"&gt;</span><span class="s2">尚無費用紀錄</span><span class="s1">&lt;/div&gt;'; return; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>el.innerHTML = list.map(e=&gt;`</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="entry" id="ent-${e.id}"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="entry-top"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="entry-title"&gt;${esc(e.content)}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="entry-sub"&gt;${e.date} · &lt;span class="tag"&gt;${e.category}&lt;/span&gt;${e.project?' · '+esc(e.project):''}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="entry-twd"&gt;${e.twdAmount?'NT$'+fmt(e.twdAmount,0):'&lt;span style="color:#e00;font-size:12px"&gt;</span><span class="s2">需補匯率</span><span class="s1">&lt;/span&gt;'}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div style="font-size:12px;color:#888"&gt;</span><span class="s2">原幣：</span><span class="s1">${fmt(e.amount,2)} ${e.currency}${e.rate?' · </span><span class="s2">匯率：</span><span class="s1">'+e.rate.toFixed(4):''}${e.link?` · &lt;a href="${esc(e.link)}" target="_blank" style="color:#007aff"&gt;</span><span class="s2">憑證</span><span class="s1">&lt;/a&gt;`:''}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="entry-actions" style="margin-top:8px"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn-sm btn-edit" onclick="openEdit(${e.id})"&gt;</span><span class="s2">編輯</span><span class="s1">&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn-sm btn-del" onclick="delEntry(${e.id})"&gt;</span><span class="s2">刪除</span><span class="s1">&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="entry-voucher"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s2">憑證編號（財務填）：</span><span class="s1">&lt;input type="text" value="${esc(e.voucher)}" placeholder="</span><span class="s2">財務填寫</span><span class="s1">" oninput="setVoucher(${e.id},this.value)" style="width:140px;display:inline"/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>`).join('');</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">const esc = s =&gt; String(s||'').replace(/&amp;/g,'&amp;amp;').replace(/&lt;/g,'&amp;lt;').replace(/&gt;/g,'&amp;gt;').replace(/"/g,'&amp;quot;');</span></p>
+<p class="p1"><span class="s1">const setVoucher = (id, v) =&gt; { const e=entries.find(x=&gt;x.id===id); if(e){e.voucher=v;save();} };</span></p>
+<p class="p1"><span class="s1">const delEntry = (id) =&gt; { if(confirm('</span><span class="s2">確定刪除？</span><span class="s1">')){ entries=entries.filter(x=&gt;x.id!==id); save(); renderReport(); } };</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── Filter modal ───────────────────────────────────────</span></p>
+<p class="p1"><span class="s1">function showFilterModal(){ document.getElementById('filter-overlay').classList.remove('hidden'); }</span></p>
+<p class="p1"><span class="s1">function hideFilterModal(e){ if(!e||e.target===document.getElementById('filter-overlay')) document.getElementById('filter-overlay').classList.add('hidden'); }</span></p>
+<p class="p1"><span class="s1">function applyFilter(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>filter={</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>from:document.getElementById('filter-from').value,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>to:document.getElementById('filter-to').value,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>currency:document.getElementById('filter-currency').value,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>cat:document.getElementById('filter-cat').value</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>hideFilterModal(); renderReport();</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">function clearFilter(){ filter={}; ['filter-from','filter-to'].forEach(id=&gt;document.getElementById(id).value=''); document.getElementById('filter-currency').value=''; document.getElementById('filter-cat').value=''; hideFilterModal(); renderReport(); }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── Edit modal ─────────────────────────────────────────</span></p>
+<p class="p1"><span class="s1">function openEdit(id){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const e=entries.find(x=&gt;x.id===id); if(!e) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>editId=id;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('e-date').value=e.date;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('e-content').value=e.content;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('e-amount').value=e.amount;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('e-currency').value=e.currency;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('e-category').value=e.category;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('e-project').value=e.project||'';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('e-link').value=e.link||'';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('edit-overlay').classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">function hideEditModal(ev){ if(!ev||ev.target===document.getElementById('edit-overlay')) document.getElementById('edit-overlay').classList.add('hidden'); }</span></p>
+<p class="p1"><span class="s1">async function saveEdit(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const date=document.getElementById('e-date').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const content=document.getElementById('e-content').value.trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const amount=parseFloat(document.getElementById('e-amount').value);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const currency=document.getElementById('e-currency').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const btn=document.querySelector('#edit-overlay .btn-primary');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>btn.innerHTML='&lt;span class="spin"&gt;&lt;/span&gt;</span><span class="s2">查詢匯率</span><span class="s1">...'; btn.disabled=true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const {rate,source}=await fetchRate(currency,date);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>entries=entries.map(e=&gt;e.id===editId?{...e,date,content,amount,currency,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>category:document.getElementById('e-category').value,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>project:document.getElementById('e-project').value.trim(),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>link:document.getElementById('e-link').value.trim(),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>twdAmount:rate?amount*rate:null, rate, rateSource:source}:e);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>save(); hideEditModal(); renderReport();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>btn.innerHTML='</span><span class="s2">更新並重新查詢匯率</span><span class="s1">'; btn.disabled=false;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── Google Sign In ─────────────────────────────────────</span></p>
+<p class="p1"><span class="s1">function googleSignIn(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const CLIENT_ID = document.querySelector('meta[name="google-client-id"]').content;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if(!CLIENT_ID||CLIENT_ID==='YOUR_GOOGLE_CLIENT_ID_HERE'){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>showMsg('msg-upload','</span><span class="s2">請先在</span><span class="s1"> HTML </span><span class="s2">檔案中設定</span><span class="s1"> Google Client ID</span><span class="s2">（見說明）</span><span class="s1">','err'); return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const client = google.accounts.oauth2.initTokenClient({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>client_id: CLIENT_ID,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>scope:'https://www.googleapis.com/auth/spreadsheets',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>callback:(resp)=&gt;{ gToken=resp.access_token; renderGStatus(); showMsg('msg-upload','Google </span><span class="s2">帳號登入成功！</span><span class="s1">'); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>client.requestAccessToken();</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function renderGStatus(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const el=document.getElementById('g-status');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if(gToken){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>el.innerHTML='&lt;div class="msg msg-ok" style="margin-bottom:12px"&gt;</span><span class="s2">已登入</span><span class="s1"> Google </span><span class="s2">帳號</span><span class="s1"> </span><span class="s4">✓</span><span class="s1">&lt;/div&gt;';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('btn-signin').classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>el.innerHTML='';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('btn-signin').classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>// default date range: this month</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const now=new Date();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const from=new Date(now.getFullYear(),now.getMonth(),1).toISOString().slice(0,10);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const to=now.toISOString().slice(0,10);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if(!document.getElementById('upload-from').value) document.getElementById('upload-from').value=from;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if(!document.getElementById('upload-to').value) document.getElementById('upload-to').value=to;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── Upload to Sheet ────────────────────────────────────</span></p>
+<p class="p1"><span class="s1">async function uploadToSheet(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if(!gToken){ showMsg('msg-upload','</span><span class="s2">請先登入</span><span class="s1"> Google </span><span class="s2">帳號</span><span class="s1">','err'); return; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const sheetId=document.getElementById('sheet-id').value.trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const sheetName=document.getElementById('sheet-name').value.trim()||'</span><span class="s2">費用報銷</span><span class="s1">';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const from=document.getElementById('upload-from').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const to=document.getElementById('upload-to').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if(!sheetId){ showMsg('msg-upload','</span><span class="s2">請填寫</span><span class="s1"> Google Sheet ID','err'); return; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const filtered=entries.filter(e=&gt;(!from||e.date&gt;=from)&amp;&amp;(!to||e.date&lt;=to))</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.slice().sort((a,b)=&gt;a.date.localeCompare(b.date));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if(!filtered.length){ showMsg('msg-upload','</span><span class="s2">所選日期範圍內沒有費用資料</span><span class="s1">','err'); return; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const btn=document.getElementById('btn-upload');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>btn.innerHTML='&lt;span class="spin"&gt;&lt;/span&gt;</span><span class="s2">上傳中</span><span class="s1">...'; btn.disabled=true;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>// Header row</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const header=[['</span><span class="s2">憑證編號</span><span class="s1">','</span><span class="s2">發票日期</span><span class="s1">','</span><span class="s2">會計科目</span><span class="s1">','</span><span class="s2">內容（詳細）</span><span class="s1">','</span><span class="s2">金額</span><span class="s1">(TWD)','</span><span class="s2">項目</span><span class="s1">/</span><span class="s2">客戶</span><span class="s1">','</span><span class="s2">備註</span><span class="s1">(</span><span class="s2">原始金額及幣別</span><span class="s1">)','</span><span class="s2">匯率</span><span class="s1">','</span><span class="s2">憑證連結</span><span class="s1">']];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const rows=filtered.map(e=&gt;[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>e.voucher||'',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>e.date,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>e.category,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>e.content,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>e.twdAmount!=null?Math.round(e.twdAmount):'',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>e.project||'',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>`${(+e.amount).toFixed(2)} ${e.currency}`,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>e.rate!=null?(e.currency==='TWD'?1:+e.rate.toFixed(4)):'',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>e.link||''</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>]);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>// Try to append; if sheet is empty, include header</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>try {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// First check if sheet has data</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const checkRes=await fetch(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>`https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${encodeURIComponent(sheetName+'!A1')}`,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{headers:{Authorization:`Bearer ${gToken}`}}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const checkData=await checkRes.json();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const hasData=checkData.values&amp;&amp;checkData.values.length&gt;0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const values=hasData?rows:[...header,...rows];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const res=await fetch(</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>`https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${encodeURIComponent(sheetName+'!A1')}:append?valueInputOption=USER_ENTERED&amp;insertDataOption=INSERT_ROWS`,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>method:'POST',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>headers:{Authorization:`Bearer ${gToken}`,'Content-Type':'application/json'},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>body:JSON.stringify({values})</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const data=await res.json();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(data.updates){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>showMsg('msg-upload',`</span><span class="s2">成功上傳</span><span class="s1"> ${filtered.length} </span><span class="s2">筆費用到</span><span class="s1"> Google Sheets</span><span class="s2">！</span><span class="s1">`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>} else if(data.error){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>showMsg('msg-upload','</span><span class="s2">上傳失敗：</span><span class="s1">'+data.error.message,'err');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>} catch(e){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>showMsg('msg-upload','</span><span class="s2">上傳時發生錯誤：</span><span class="s1">'+e.message,'err');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>btn.innerHTML='</span><span class="s2">上傳到</span><span class="s1"> Google Sheets'; btn.disabled=false;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">renderGStatus();</span></p>
+<p class="p1"><span class="s1">&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
